@@ -13,6 +13,7 @@ python packages
   git clone https://github.com/zzbbf123/PostBRAKER
   cd PostBRAKER
   pip install -r requirements.txt
+  chmod 755 PostBraker
   export PATH=${PWD}:${PATH}
   
   # install gffread
@@ -30,10 +31,10 @@ We first need to use Braker3 (https://github.com/Gaius-Augustus/BRAKER) to annot
 You can use the test data to check whether the pipeline runs successfully.
 ```
   cd PostBRAKER
-  ./PostBraker validate example/braker.codingseq --workdir Qden
-  ./PostBraker rebuild example/braker.aa example/braker.gff3 -c example/braker.codingseq -p QDE -o Qdentata --bad-gene bad.geneid --workdir Qden --regenerate --longestid --longestfa
-  ./PostBraker longest --rawgff3 Qdentata.gff3 --longestid Qdentata.longest.id -o Qdentata --workdir Qden
-  ./PostBraker summary --longestgff3 Qdentata.longest.gff3 -m Raw -p Qdentata --workdir Qden
+  PostBraker validate example/braker.codingseq --workdir Qden
+  PostBraker rebuild example/braker.aa example/braker.gff3 -c example/braker.codingseq -p QDE -o Qdentata --bad-gene bad.geneid --workdir Qden --regenerate --longestid --longestfa
+  PostBraker longest --rawgff3 Qdentata.gff3 --longestid Qdentata.longest.id -o Qdentata --workdir Qden
+  PostBraker summary --longestgff3 Qdentata.longest.gff3 -m Raw -o Qdentata --workdir Qden
 ```
 
 - `--workdir` can set the output directory, which will be created if it does not exist.
@@ -51,7 +52,7 @@ You can set shell variables to make the script run more smoothly.
   PostBraker validate $BRAKER_RESULTS/braker.codingseq --workdir $WORKDIR
   PostBraker rebuild $BRAKER_RESULTS/braker.aa $BRAKER_RESULTS/braker.gff3 -c $BRAKER_RESULTS/braker.codingseq -p $GENEPRE -o $OUTPRE --bad-gene bad.geneid --workdir $WORKDIR --regenerate --longestid --longestfa
   PostBraker longest --rawgff3 $OUTPRE.gff3 --longestid $OUTPRE.longest.id -o $OUTPRE --workdir $WORKDIR
-  PostBraker summary --longestgff3 $OUTPRE.longest.gff3 -m Raw -p $OUTPRE --workdir $WORKDIR
+  PostBraker summary --longestgff3 $OUTPRE.longest.gff3 -m Raw -o $OUTPRE --workdir $WORKDIR
   ```
 
 Additionally, if you want to merge multiple GFF3 files from different sources, you can run the following command.
