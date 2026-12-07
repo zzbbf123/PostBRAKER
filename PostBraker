@@ -1,0 +1,23 @@
+#!/bin/bash
+set -euo pipefail
+
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
+PY="$SCRIPT_DIR/bin/postbraker.py"
+
+#read -r -a commands <<< "$*"
+commands=("$@")
+
+if [ "${#commands[@]}" -eq 1 ]; then
+    case "${commands[0]}" in
+        validate|rebuild|longest|summary|gffmerge)
+            python "$PY" "${commands[0]}" --help
+            ;;
+        *)
+            python "$PY" --help
+            ;;
+    esac
+elif [ "${#commands[@]}" -gt 1 ]; then
+    python "$PY" $@
+else
+    python "$PY" --help
+fi
